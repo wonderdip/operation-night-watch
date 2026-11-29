@@ -38,6 +38,8 @@ class_name Player
 @export var CROUCH_ANIMATION : AnimationPlayer
 ## A reference to the the player's collision shape for use in the character script.
 @export var COLLISION_MESH : CollisionShape3D
+## A reference to the player's current gun container
+@export var CURRENT_GUN : Node3D
 
 # We are using UI controls because they are built into Godot Engine so they can be used right away
 @export_group("Controls")

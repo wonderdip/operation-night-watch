@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://uytwmagtghv2" path="res://Scripts/character.gd" id="1_0t4e8"]
 [ext_resource type="Script" uid="uid://erowsxluxdvo" path="res://Scripts/EditorModule.gd" id="3_v3ckk"]
 [ext_resource type="Script" uid="uid://bhalri7l5nsks" path="res://Scripts/debug.gd" id="3_x1wcc"]
+[ext_resource type="PackedScene" uid="uid://cgeerou01pv8n" path="res://Scenes/Guns/desert_eagle.tscn" id="4_nytcm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kp17n"]
 albedo_color = Color(0.909804, 0.596078, 0, 1)
@@ -380,9 +381,15 @@ MarginContainer/constants/margin_top = 10
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_k4wwl"]
 
-[node name="Character" type="CharacterBody3D" unique_id=1664366571 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH")]
+[node name="Character" type="CharacterBody3D" unique_id=1664366571 node_paths=PackedStringArray("HEAD", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "CURRENT_GUN")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
 script = ExtResource("1_0t4e8")
+base_speed = 9.0
+sprint_speed = 16.0
+crouch_speed = 5.0
+acceleration = 15.0
+jump_velocity = 9.0
+mouse_sensitivity = 0.2
 default_reticle = "uid://3mij3cjhkwsm"
 HEAD = NodePath("Head")
 CAMERA = NodePath("Head/Camera")
@@ -390,6 +397,7 @@ HEADBOB_ANIMATION = NodePath("Head/HeadbobAnimation")
 JUMP_ANIMATION = NodePath("Head/JumpAnimation")
 CROUCH_ANIMATION = NodePath("CrouchAnimation")
 COLLISION_MESH = NodePath("Collision")
+CURRENT_GUN = NodePath("Head/CurrentGun")
 controls = {
 &"BACKWARD": "move_backward",
 &"CROUCH": "crouch",
@@ -400,6 +408,7 @@ controls = {
 &"RIGHT": "move_right",
 &"SPRINT": "sprint"
 }
+in_air_momentum = false
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=537830521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -425,6 +434,12 @@ blend_times = [&"RESET", &"RESET", 0.5, &"RESET", &"walk", 0.5, &"walk", &"RESET
 libraries/ = SubResource("AnimationLibrary_qeg5r")
 speed_scale = 4.0
 
+[node name="CurrentGun" type="Node3D" parent="Head" unique_id=88227379]
+transform = Transform3D(-4.3711392e-08, 0, -1, 0, 1, 0, 1, 0, -4.3711392e-08, 0.78638214, -0.26968837, -1.0084504)
+
+[node name="DesertEagle" parent="Head/CurrentGun" unique_id=464449295 instance=ExtResource("4_nytcm")]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0, 0, 0)
+
 [node name="UserInterface" type="Control" parent="." unique_id=755504862]
 layout_mode = 3
 anchors_preset = 15
@@ -435,7 +450,6 @@ grow_vertical = 2
 mouse_filter = 1
 
 [node name="DebugPanel" type="PanelContainer" parent="UserInterface" unique_id=2074722504]
-visible = false
 layout_mode = 0
 offset_left = 10.0
 offset_top = 10.0
@@ -455,5 +469,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("SphereShape3D_k4wwl")
 target_position = Vector3(0, 0.5, 0)
 
-[node name="EditorModule" type="Node" parent="." unique_id=2006178381]
+[node name="EditorModule" type="Node" parent="." unique_id=2006178381 node_paths=PackedStringArray("CHARACTER")]
 script = ExtResource("3_v3ckk")
+CHARACTER = NodePath("..")
