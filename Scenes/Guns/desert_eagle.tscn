@@ -110,6 +110,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_21inu")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ww7y4"]
+albedo_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+metallic = 0.85
+metallic_specular = 1.0
+roughness = 0.34
+clearcoat_enabled = true
+clearcoat_roughness = 0.28
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_eyy5a"]
 _surfaces = [{
 "aabb": AABB(-0.053302266, -0.008783842, -0.013179452, 0.062184747, 0.017567685, 0.017269626),
@@ -163,6 +171,14 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_eyy5a")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qajbh"]
+albedo_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+metallic = 0.85
+metallic_specular = 1.0
+roughness = 0.34
+clearcoat_enabled = true
+clearcoat_roughness = 0.28
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_cwjwc"]
 _surfaces = [{
@@ -254,6 +270,14 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_w0eoi")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e37ml"]
+albedo_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+metallic = 0.85
+metallic_specular = 1.0
+roughness = 0.34
+clearcoat_enabled = true
+clearcoat_roughness = 0.28
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_2ctyn"]
 _surfaces = [{
 "aabb": AABB(0.036431428, -0.008980301, -0.05681297, 0.048594747, 0.017960602, 0.057998776),
@@ -311,6 +335,14 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2ctyn")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcndm"]
+albedo_color = Color(0.8089983, 0.8089983, 0.8089982, 1)
+metallic = 0.85
+metallic_specular = 1.0
+roughness = 0.34
+clearcoat_enabled = true
+clearcoat_roughness = 0.28
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_6fapj"]
 _surfaces = [{
@@ -534,22 +566,27 @@ mesh = SubResource("ArrayMesh_tjok2")
 [node name="Cube_001" type="MeshInstance3D" parent="Deagle2" unique_id=1550435176]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0.83870226, 0, 0)
 mesh = SubResource("ArrayMesh_3qs7s")
+surface_material_override/0 = SubResource("StandardMaterial3D_ww7y4")
 
 [node name="Cube_002" type="MeshInstance3D" parent="Deagle2" unique_id=1465301315]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 mesh = SubResource("ArrayMesh_q4enc")
+surface_material_override/0 = SubResource("StandardMaterial3D_qajbh")
 
 [node name="Cube_003" type="MeshInstance3D" parent="Deagle2" unique_id=608126146]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 mesh = SubResource("ArrayMesh_w7piv")
+surface_material_override/0 = SubResource("StandardMaterial3D_ww7y4")
 
 [node name="Cube_004" type="MeshInstance3D" parent="Deagle2" unique_id=1865769494]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 119.50234, 0, -99.99999, -1.424579e-05, 0, 0.25285915, 0)
 mesh = SubResource("ArrayMesh_y47up")
+surface_material_override/0 = SubResource("StandardMaterial3D_e37ml")
 
 [node name="Cube_005" type="MeshInstance3D" parent="Deagle2" unique_id=1477465129]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, 0, 0)
 mesh = SubResource("ArrayMesh_6uhoa")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcndm")
 
 [node name="Cube_006" type="MeshInstance3D" parent="Deagle2" unique_id=175596742]
 transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 0, -0.12696755, 0)
