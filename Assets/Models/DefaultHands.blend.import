@@ -4,12 +4,11 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://rm0t4wni2s7y"
-path="res://.godot/imported/DefaultHands.blend-1ab85ddf69b4d00a6067ffbe743a163d.scn"
+valid=false
 
 [deps]
 
 source_file="res://Assets/Models/DefaultHands.blend"
-dest_files=["res://.godot/imported/DefaultHands.blend-1ab85ddf69b4d00a6067ffbe743a163d.scn"]
 
 [params]
 

@@ -28,6 +28,8 @@ class_name Player
 @export_group("Nodes")
 ## A reference to the camera for use in the character script. This is the parent node to the camera and is rotated instead of the camera for mouse input.
 @export var HEAD : Node3D
+## A reference to the bullet spawn point
+@export var BULLET_SPAWN: Node3D
 ## A reference to the camera for use in the character script.
 @export var CAMERA : Camera3D
 ## A reference to the headbob animation for use in the character script.

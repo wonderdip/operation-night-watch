@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bw3c3febirk47"]
+
+[ext_resource type="Script" uid="uid://c66ggmlba33ig" path="res://Scripts/bullet.gd" id="1_xjght"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dtook"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_dtook"]
+
+[node name="Bullet" type="Area3D" unique_id=1389403004]
+script = ExtResource("1_xjght")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1816183162]
+shape = SubResource("SphereShape3D_dtook")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1783191671]
+mesh = SubResource("SphereMesh_dtook")
