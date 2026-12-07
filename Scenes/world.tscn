@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cc1m2a1obsyn4" path="res://Scenes/character.tscn" id="1_a02cp"]
 [ext_resource type="Texture2D" uid="uid://otbrjsj6me7s" path="res://Assets/prototype_512x512_grey4.png" id="1_go701"]
+[ext_resource type="Script" uid="uid://dbdwao2hgnq82" path="res://Scripts/spawner.gd" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://cp7v77vjfrenu" path="res://Scenes/Enemies/enemy1.tscn" id="4_8j60k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a02cp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -39,3 +41,7 @@ material = SubResource("StandardMaterial3D_a02cp")
 [node name="Character" parent="." unique_id=1664366571 instance=ExtResource("1_a02cp")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0.4992783, 0)
 default_reticle = "uid://coqpusufa8a6k"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=160016816]
+script = ExtResource("3_5a7ea")
+enemy_scene = ExtResource("4_8j60k")

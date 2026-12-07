@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cp7v77vjfrenu"]
+
+[ext_resource type="Script" uid="uid://b6qk7s4k7ftxk" path="res://Scripts/Enemies/enemy1.gd" id="1_0mx64"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_dtook"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dtook"]
+radius = 0.5730788
+
+[node name="Node3D" type="CharacterBody3D" unique_id=252963128]
+script = ExtResource("1_0mx64")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1065191539]
+mesh = SubResource("SphereMesh_dtook")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=939425295]
+shape = SubResource("SphereShape3D_dtook")
