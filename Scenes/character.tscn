@@ -383,6 +383,7 @@ MarginContainer/constants/margin_top = 10
 
 [node name="Character" type="CharacterBody3D" unique_id=1664366571 node_paths=PackedStringArray("HEAD", "BULLET_SPAWN", "CAMERA", "HEADBOB_ANIMATION", "JUMP_ANIMATION", "CROUCH_ANIMATION", "COLLISION_MESH", "CURRENT_GUN") groups=["player"]]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+collision_mask = 10
 script = ExtResource("1_0t4e8")
 base_speed = 9.0
 sprint_speed = 16.0

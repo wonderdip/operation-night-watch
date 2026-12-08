@@ -74,6 +74,9 @@ enum Shape { DIAMOND, CUBE, SPHERE, CONE, TORUS }
 
 @export_group("Target")
 @export var target_group: StringName = &"player"
+## Enemies and the player pass through each other physically (no shoving, no
+## depenetration "teleports"). Contact damage is a distance check, not a collision.
+@export var ignore_target_collision: bool = true
 
 ## Set these before add_child() to scale difficulty (the spawner does this).
 var speed_multiplier: float = 1.0
@@ -81,7 +84,9 @@ var health_multiplier: float = 1.0
 
 var health: float
 
-var _target: Node3D = null
+var _target: Node3D = null ## the body we chase (position, collision exception)
+var _target_root: Node = null ## the node in the target group (receives take_damage)
+var _exception_body: PhysicsBody3D = null
 var _visual: Node3D = null
 var _material: StandardMaterial3D = null
 var _flash_tween: Tween = null
@@ -106,6 +111,7 @@ func _ready() -> void:
 	_phase = randf() * TAU
 	_separation_timer = randf() * separation_interval # stagger updates across the swarm
 
+	_acquire_target()
 	_ensure_collision()
 	if build_default_visuals:
 		_build_visuals()
@@ -119,7 +125,7 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 
 	if not is_instance_valid(_target):
-		_target = get_tree().get_first_node_in_group(target_group) as Node3D
+		_acquire_target()
 
 	_separation_timer -= delta
 	if _separation_timer <= 0.0:
@@ -167,6 +173,43 @@ func take_damage(amount: float, hit_direction: Vector3 = Vector3.ZERO) -> void:
 
 	if health <= 0.0:
 		_die()
+
+
+# --- Target helpers -------------------------------------------------------
+
+func _acquire_target() -> void:
+	_release_exception()
+	_target = null
+	_target_root = get_tree().get_first_node_in_group(target_group)
+	if _target_root == null:
+		return
+
+	# Prefer the actual physics body. If the group is on a parent node, use its
+	# body child so we chase where the player really is, not the parent's origin.
+	if _target_root is PhysicsBody3D:
+		_target = _target_root as Node3D
+	else:
+		for child in _target_root.get_children():
+			if child is PhysicsBody3D:
+				_target = child as Node3D
+				break
+		if _target == null:
+			_target = _target_root as Node3D
+
+	if ignore_target_collision and _target is PhysicsBody3D:
+		_exception_body = _target as PhysicsBody3D
+		add_collision_exception_with(_exception_body)
+		_exception_body.add_collision_exception_with(self)
+
+
+func _release_exception() -> void:
+	if is_instance_valid(_exception_body):
+		_exception_body.remove_collision_exception_with(self)
+	_exception_body = null
+
+
+func _exit_tree() -> void:
+	_release_exception()
 
 
 # --- Movement helpers -----------------------------------------------------
@@ -224,8 +267,11 @@ func _try_contact_hit() -> void:
 	if offset.length() > contact_range:
 		return
 
-	if _target.has_method("take_damage"):
-		_target.take_damage(contact_damage)
+	var receiver: Node = _target
+	if is_instance_valid(_target_root) and _target_root.has_method("take_damage"):
+		receiver = _target_root
+	if receiver.has_method("take_damage"):
+		receiver.take_damage(contact_damage)
 	hit_target.emit(_target, contact_damage)
 	_contact_timer = contact_cooldown
 
@@ -318,18 +364,18 @@ func _flash() -> void:
 
 func _die() -> void:
 	_dead = true
-	remove_from_group(&"swarm_enemies")
+	
+	_release_exception()
 	set_deferred("collision_layer", 0)
 	set_deferred("collision_mask", 0)
 	velocity = Vector3.ZERO
 	died.emit(score_value)
 	_spawn_burst()
-
+	remove_from_group(&"swarm_enemies")
 	var shrink_target: Node3D = _visual if _visual else self
 	var tween := create_tween()
 	tween.tween_property(shrink_target, "scale", Vector3.ZERO, 0.12)
-	tween.tween_callback(queue_free)
-
+	tween.tween_callback(queue_free) 
 
 func _spawn_burst() -> void:
 	if death_particles <= 0 or get_parent() == null:
