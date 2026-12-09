@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://db6m1ekuiukvs"]
 
-[ext_resource type="Script" uid="uid://bacxmbqjddefm" path="res://Scripts/rolling_counter.gd" id="1_e0onf"]
+[ext_resource type="Script" uid="uid://cuhvjlke4hl76" path="res://Scripts/score_counter.gd" id="1_ujnjh"]
 
 [node name="ScoreCounter" type="Label" unique_id=2021950571]
 propagate_maximum_size = true
 anchors_preset = -1
-anchor_left = 0.7916667
+anchor_left = 0.7725694
 anchor_top = 0.024691358
 anchor_right = 0.9791667
 anchor_bottom = 0.13580246
+offset_left = 22.0
 grow_horizontal = 0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_vertical = 1
 mouse_filter = 1
 theme_override_font_sizes/font_size = 52
-text = "0000000"
+text = "00000000"
 horizontal_alignment = 2
 vertical_alignment = 1
-script = ExtResource("1_e0onf")
+script = ExtResource("1_ujnjh")
 digit_count = 8
 font_size = 52
-punch_scale = 1.4
+punch_scale = 1.5
 punch_duration = 0.25
-metadata/_custom_type_script = "uid://bacxmbqjddefm"
 metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="." unique_id=1896359962]
@@ -33,4 +33,5 @@ anchor_left = -0.07407411
 anchor_top = -0.11111111
 anchor_right = 1.0689654
 anchor_bottom = 1.1111112
+pivot_offset_ratio = Vector2(0.5, 0.5)
 metadata/_edit_use_anchors_ = true

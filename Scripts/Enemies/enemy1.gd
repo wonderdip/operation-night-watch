@@ -348,6 +348,7 @@ func _animate_visual(delta: float) -> void:
 	if _visual == null:
 		return
 	_visual.rotate_y(deg_to_rad(spin_degrees_per_second) * delta)
+	_visual.rotate_x(deg_to_rad(spin_degrees_per_second) * delta)
 	if bob_amount > 0.0:
 		_visual.position.y = sin(_time * bob_speed + _phase) * bob_amount
 

@@ -4,11 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cd6vxrxf6mj3y"
-valid=false
+path="res://.godot/imported/Deagle.blend-9fa325780ded589ed681a94462f9a2a8.scn"
 
 [deps]
 
 source_file="res://Assets/Models/Guns/Deagle.blend"
+dest_files=["res://.godot/imported/Deagle.blend-9fa325780ded589ed681a94462f9a2a8.scn"]
 
 [params]
 

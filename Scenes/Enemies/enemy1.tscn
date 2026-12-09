@@ -4,12 +4,14 @@
 
 [node name="Node3D" type="CharacterBody3D" unique_id=252963128]
 collision_layer = 8
-collision_mask = 15
+collision_mask = 29
 script = ExtResource("1_0mx64")
 max_health = 10.0
 move_speed = 10.0
 flying = true
 hit_flash_energy = 20.0
 shape = 1
-size = 3.0
-glow_energy = 4.0
+size = 2.5
+body_color = Color(0.4, 0.4, 0.4, 1)
+glow_color = Color(0, 0.1503332, 0.82, 1)
+glow_energy = 5.0

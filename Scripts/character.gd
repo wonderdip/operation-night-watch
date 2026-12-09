@@ -118,6 +118,8 @@ var input_dir : Vector2 = Vector2.ZERO
 # Whether or not the player is moving
 var moving : bool = false
 
+var _step_timer: float
+
 func _ready() -> void:
 	# It is safe to comment this line if your game doesn't start with the mouse captured
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -192,7 +194,6 @@ func _handle_jumping() -> void:
 					JUMP_ANIMATION.play("jump", 0.25)
 				velocity.y += jump_velocity
 
-
 func _handle_movement(delta : float, input_dir : Vector2) -> void:
 	var direction2D := input_dir.rotated(-HEAD.rotation.y)
 	var direction3D := Vector3(direction2D.x, 0, direction2D.y)
@@ -213,7 +214,18 @@ func _handle_movement(delta : float, input_dir : Vector2) -> void:
 		else:
 			velocity.x = direction3D.x * speed
 			velocity.z = direction3D.z * speed
+	
+	if is_on_floor(): _update_footsteps(moving, true if state == "sprinting" else false, delta)
+	
+func _update_footsteps(is_moving: bool, is_sprinting: bool, delta: float) -> void:
+	if not is_moving:
+		_step_timer = 0.0
+		return
 
+	_step_timer -= delta
+	if _step_timer <= 0.0:
+		AudioManager.play_sfx("step", -30, randf_range(0.95, 1.05))
+		_step_timer = (speed * 4) / (speed ** 2)
 
 func _handle_head_rotation(delta : float) -> void:
 	if invert_camera_x_axis:
@@ -353,8 +365,11 @@ func _initialize_animations() -> void:
 	# Reset the camera position
 	# If you want to change the default head height, change these animations.
 	HEADBOB_ANIMATION.play("RESET")
-	#JUMP_ANIMATION.play("RESET")
-	#CROUCH_ANIMATION.play("RESET")
+	JUMP_ANIMATION.play("RESET")
+	CROUCH_ANIMATION.play("RESET")
+
+func step():
+	AudioManager.play_sfx("step", -10, randf_range(0.95, 1.05))
 
 func _play_headbob_animation(moving : bool) -> void:
 	if moving and is_on_floor():

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://sl3bsq0s3ax6"]
+
+[ext_resource type="Script" uid="uid://u1h5g387h0ur" path="res://Autoload/AudioManager/audiomanager.gd" id="1_fspsp"]
+[ext_resource type="Script" uid="uid://ctoraocengjis" path="res://Autoload/AudioManager/sound_effect.gd" id="2_rvhud"]
+[ext_resource type="AudioStream" uid="uid://d2yx2csyxf3bi" path="res://Assets/SFX/JDSherbert - Footstep Foley SFX Pack - Footstep (Stone - 1).wav" id="3_l2fkb"]
+[ext_resource type="AudioStream" uid="uid://b7f0602ueteom" path="res://Assets/SFX/JDSherbert - Footstep Foley SFX Pack - Footstep (Stone - 2).wav" id="4_ai364"]
+
+[sub_resource type="Resource" id="Resource_y4o04"]
+script = ExtResource("2_rvhud")
+tag = "step"
+audio_streams = Array[AudioStream]([ExtResource("3_l2fkb"), ExtResource("4_ai364")])
+metadata/_custom_type_script = "uid://ctoraocengjis"
+
+[node name="AudioManager" type="Node" unique_id=1531832498]
+script = ExtResource("1_fspsp")
+sfx_pool = Array[ExtResource("2_rvhud")]([SubResource("Resource_y4o04")])
